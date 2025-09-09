@@ -97,7 +97,7 @@ serialize = function(_item) {
 ```
 
 ### deserialize
-**(data)**
+**(serialized_item)**
 
 Converts a persistent representation of an item (as result of serialize()) back into a live item object.
 
