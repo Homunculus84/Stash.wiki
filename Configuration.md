@@ -44,7 +44,7 @@ Similarly to equals, this compares two items returning whether they are allowed 
 **Examples:**
 
 ```gml
-// If your items are strings, numbers, or reference an immutable struct database, a simple comparison is enough
+// If your items are strings, numbers, or reference a static struct database, a simple comparison is enough
 stacks_with = function(_item_a, _item_b) {
     return _item_a == _item_b;
 }
@@ -62,5 +62,50 @@ The value does not necessarily derive from the specific item, if all the items i
 // Assuming your items have a max_stack attribute
 stack_size = function(_item) {
     return _item.max_stack;
+}
+```
+
+### clone
+**(item)**
+
+Should return an independent copy of an item.
+In general, if your items are immutable (like strings, numbers, or reference a static strict database), you can safely return the item itself.
+Otherwise, you should provide a copy using variable_clone or similar functions.
+
+**Examples:**
+
+```gml
+// Assuming your items are mutable structs
+clone = function(_item) {
+    return variable_clone(_item);
+}
+```
+
+### serialize
+**(item)**
+
+Should convert an item into a persistent format suitable for saving to disk or sending over
+a network. Typically returns a simple numeric / string identifier or a serializable struct.
+
+**Examples:**
+
+```gml
+// Assuming your items are structs with an id attribute
+serialize = function(_item) {
+    return _item.id
+}
+```
+
+### deserialize
+**(data)**
+
+Converts a persistent representation of an item (as result of serialize()) back into a live item object.
+
+**Examples:**
+
+```gml
+// Assuming you store items in a centralized database
+deserialize = function(_serialized_item) {
+    return global.items[$ _serialized_item];
 }
 ```
