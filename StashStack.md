@@ -32,7 +32,8 @@ The rules struct has to follow one of these two formats:
 // Option 2: name + function / context pair
 { rule_name: {fn: function, context: context} }
 ```
-**Context** determines the function binding. It's essentially equivalent to running method(context, function).
+**context** determines the function binding. It's essentially equivalent to running method(context, function). **rule_name** is just an identifier for the rule. 
+
 You can pass any number of rules to the struct, they will all be evaluated when adding items into the stack. 
 
 ### Events
@@ -52,8 +53,9 @@ Like rules, the events struct has to follow one of these two formats:
 // Option 2: name + function / context pair
 { event: {fn: function, context: context} }
 ```
-**Context** determines the function binding. It's essentially equivalent to running method(context, function).
-You can pass any number of events to the struct. Note that you can define your own events, but only the three built-in events defined above will be triggered automatically (see trigger() function for more information).
+**context** determines the function binding. It's essentially equivalent to running method(context, function). **event** is the event name (form the 3 above) to attach the function callback to.
+
+You can pass any number of events to the struct. Note that you can define your own events, but only the three built-in events described above will be triggered automatically (see trigger() for more information).
 
 **Examples**
 
@@ -77,7 +79,7 @@ var _print_stack = function(_stack) {
 }
 
 stack = new StashStack(1, "sword", 
-    { only_weapons: _is_weapon }, // Sets a rule
+    { only_weapons: _is_weapon }, // Sets a rule called only_weapons
     { update: _print_stack, clear: _print_stack } // Sets a callback on update or clear
 );
 ```
