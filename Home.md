@@ -23,15 +23,15 @@ this utility class provides a minimal and consistent interface that tells the sy
 
 ## The 3 golden rules
 
-1. A Stash array is only valid if ALL its entries are instances of StashStack. "Empty" slots simply hold an empty StashStack.
-2. A StashStack exposes, for simplicity sake, two attributes: _item _and _quantity_. Those are to be considered **read only**, and modifiable only by using the stack methods like add(), remove() etc...
-3. If you want to copy a stash directly into another slot or another inventory slot, you have to use the StashStack.clone() method, to avoid two different places referencing the same data.
+**1.** A Stash array is only valid if ALL its entries are instances of StashStack. "Empty" slots simply hold an empty StashStack.
+**2.** A StashStack exposes, for simplicity sake, two attributes: _item_ and _quantity_. Those are to be considered **read only**, and modifiable only by using the stack methods like add(), remove() etc...
+**3.** If you want to copy a stash directly into another slot or another inventory slot, you have to use the StashStack.clone() method, to avoid two different places referencing the same data.
 
 ## Documentation
 
 ## Support
 
-Please write a [new issue](https://github.com/Homunculus84/Binder/issues) in case of problems, questions or suggestions. I'll try my best to keep this update and bug free, but consider I'm not here to provide general support.
+Please write a [new issue](https://github.com/Homunculus84/Stash/issues) in case of problems, questions or suggestions. I'll try my best to keep this update and bug free, but consider I'm not here to provide general support.
 
 ## License
 
