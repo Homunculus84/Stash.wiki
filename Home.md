@@ -23,9 +23,9 @@ this utility class provides a minimal and consistent interface that tells the sy
 
 ## The 3 golden rules
 
-1. A Stash array is only valid if ALL its entries are instances of StashStack. "Empty" slots simply hold an empty StashStack.
-2. A StashStack exposes, for simplicity sake, two attributes: _item_ and _quantity_. Those are to be considered **read only**, and modifiable only by using the stack methods like add(), remove() etc...
-3. If you want to copy a stash directly into another slot or another inventory slot, you have to use the StashStack.clone() method, to avoid two different places referencing the same data.
+1. A Stash array is only valid if ALL its entries are instances of StashStack. "Empty" slots simply hold an empty `StashStack`.
+2. A `StashStack` exposes, for simplicity sake, two attributes: `item` and `quantity`. Those are to be considered **read only**, and modifiable only by using the stack methods like add(), remove() etc...
+3. `StashStacks` are structs and therefore **stored by reference**. To create an independent copy, use the `clone()` method.
 
 ## Documentation
 
