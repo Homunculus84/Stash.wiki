@@ -39,7 +39,7 @@ equals = function(_item_a, _item_b) {
 ### stacks_with
 **(item_a, item_b)**
 
-Similarly to equals, this compares two items returning whether they are allowed to stack or not. Unlike equals though, you generally want this to perform a strict comparison. For example, two items may be the same base item, but have different attributes like durability or enchantments, in which case you probably don't want them to stack if they differ.
+Similarly to equals, this compares two items returning whether they are allowed to stack or not. Unlike equals though, you generally want this to perform a strict comparison. For example, two items may be the same base item, but have different attributes like durability or enchantments, in which case you probably don't want them to stack if those differ.
 
 **Examples:**
 
