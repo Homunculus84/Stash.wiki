@@ -11,7 +11,7 @@ Lastly, while designed to be as easy to use as possible, it assumes at least a s
 
 ### Stash
 A Stash is essentially an inventory, represented as an array of StashStacks.
-There is no dedicated inventory class; it is in fact a regular array itself holds all the stacks and is manipulated either at the stack level, by using Stash utility functions, or directly with the built-in array functions / expressions.
+There is no dedicated inventory class; it is in fact a regular array itself holds all the stacks and is updated either by using Stash utility functions, from a single stack instance, or directly with game maker array functions / expressions.
 
 ### StashStack
 A StashStack (struct) represents a single inventory slot that tracks an item / quantity pair.
