@@ -10,7 +10,7 @@ Lastly, while designed to be as easy to use as possible, it assumes at least a s
 ## Important concepts
 
 ### Stash
-A Stash is essentially an inventory, represented as an array if StashStacks.
+A Stash is essentially an inventory, represented as an array of StashStacks.
 There is no dedicated inventory class; it is in fact a regular array itself holds all the stacks and is manipulated either at the stack level, by using Stash utility functions, or directly with the built-in array functions / expressions.
 
 ### StashStack
