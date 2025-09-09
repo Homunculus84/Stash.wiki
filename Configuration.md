@@ -4,12 +4,12 @@ While defining an adapter is **mandatory**, it is all you need to do in terms of
 
 # Defining an adapter
 
-By default, Stash provides a basic adapter in the Stash/config/StashBaseAdapter folder. You have two options here:
+By default, Stash provides a basic adapter in the **Stash/config/StashBaseAdapter** folder. You have two options here:
 
 1. Edit the default StashBaseAdapter (simpler, provides already a sensible and simple setup)
-2. Create a new adapter somewhere else in your project by copy / pasting the contents of StashBaseAdapter, and giving it a name of your choice. In this case, you should open Stash/config/stash_config and replace the macro value to point to your own class instead of StashBaseAdapter.
+2. Create a new adapter somewhere else in your project by copy / pasting the contents of StashBaseAdapter, and giving it a name of your choice. In this case, you should open **Stash/config/stash_config** and replace the macro value to point to your own class instead of StashBaseAdapter.
 
-Regardless of the above, you need to ensure that the methods provided in StashBaseAdapter are all defined as described below.
+Regardless of the above, you need to ensure that the methods provided in adapter are all defined as described below.
 
 # Adapter methods
 
