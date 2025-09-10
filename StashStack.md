@@ -207,7 +207,7 @@ Note: this does not check custom rules (see allows() for that).
 
 | Argument | Type | Default | Description |
 |----------|------|---------|-------------|
-| item | String |  | Item to check |
+| item | Any |  | Item to check |
 
 **Returns:** Boolean
 
@@ -226,7 +226,7 @@ Note: this does not check if the item stacks with the current one, it just runs 
 
 | Argument | Type | Default | Description |
 |----------|------|---------|-------------|
-| item | String |  | Item to check |
+| item | Any |  | Item to check |
 
 **Returns:** Boolean
 
@@ -243,7 +243,7 @@ var _allowed = stack.allows("mana_potion"); // Returns false, mana_potion does n
 ```
 
 ### .clear_rules
-**()**
+**( )**
 
 Removes all the custom rules from the stack.
 
@@ -264,24 +264,90 @@ stack.clear_rules(); // "only_weapons" rule no longer enforced on the stack
 ### .clone
 **([quantity], [item])**
 
-Creates an independent clone of the stack, duplicating the item, quantity, rules and events.
+Returns an independent clone of the stack, duplicating the item, quantity, rules and events.
 Optionally, the item and / or quantity may be overwritten in the clone (if allowed by the rules).
 
 | Argument | Type | Default | Description |
 |----------|------|---------|-------------|
-| quantity] | String | quantity | Overwrites current quantity |
-| item | String | item | Overwrites current item |
+| [quantity] | Real | quantity | Overwrites current quantity |
+| [item] | Any | item | Overwrites current item |
+
+**Returns:** StashStack
+
+**Examples**
+
+```gml
+stack_a = new StashStack(10, "healing_potion");
+stack_b = stack_a.clone(, "mana_potion"); // Clones stack_a, but changes the item to mana_potion, leaving quantity to 10
+```
+
+### .deserialize
+**(serialized_stack)**
+
+Sets the current stack contents from a serialized stack struct (as returned by serialize()).
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| serialized_stack | Struct |  | Serialized stack data |
+
+**Returns:** N/A
+
+**Examples**
+
+```gml
+stack_a = new StashStack(10, "healing_potion");
+var _serialized_stack_a = stack_a.serialize();
+
+stack_b = new StashStack();
+stack_b.deserialize(_serialized_stack_a); // stack_b now contains 10 healing potions (if its rules allow it)
+```
+
+### .is_empty
+**( )**
+
+Returns true if the stack is empty, or false otherwise.
+
+**Returns:** Boolean
+
+### .is_full
+**( )**
+
+Returns true if the item in the stack has reached the maximum stack size, or false otherwise.
+
+**Returns:** Boolean
+
+### .item_equals
+**(item)**
+
+Returns true if the stack item equals the provided one, false otherwise. Note that this calls the equals function defined in the adapter.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| item | Any |  | Item to check |
 
 **Returns:** Boolean
 
 **Examples**
 
 ```gml
-var _is_weapon = function(_item) {
-    return _item.type == "weapon";
-}
+stack = new StashStack(10, "healing_potion");
+var _stacks = stack.item_equals("mana_potion"); // Returns false
+```
 
-stack = new StashStack();
-stack.add_rule("only_weapons", _is_weapon);
-var _allowed = stack.allows("mana_potion"); // Returns false, mana_potion does not pass the "only_weapons" rule
+### .item_stacks_with
+**(item)**
+
+Returns true if the stack item can stack with the provided item. If not, or either one is empty / undefined, returns false. Note that this calls the stacks_with function from the adapter.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| item | Any |  | Item to check |
+
+**Returns:** Boolean
+
+**Examples**
+
+```gml
+stack = new StashStack(10, "healing_potion");
+var _stacks = stack.item_stacks_with("mana_potion"); // Returns false, mana_potion does not stack with healing_potion
 ```
