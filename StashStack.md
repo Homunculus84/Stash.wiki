@@ -351,3 +351,62 @@ Returns true if the stack item can stack with the provided item. If not, or eith
 stack = new StashStack(10, "healing_potion");
 var _stacks = stack.item_stacks_with("mana_potion"); // Returns false, mana_potion does not stack with healing_potion
 ```
+
+### .on
+**(event, fn, [context])**
+
+Adds a callback function to the specified event for the slot. This allows adding event callbacks after the creation of the stack.
+The provided function will receive the stacks as argument.
+Optionally, a context can be provided to be bound to the function (it's equivalent to calling method(context, fn)).
+
+Note that the system provides three built-in events (**create**, **update**, **clear**, see the constructor for more info), but you can define your own to be called manually using trigger().
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| event | String |  | Event name |
+| fn | Function |  | Function that gets called when the event is triggered |
+| [context] | Any | undefined | Context the function should be bound to |
+
+**Returns:** N/A
+
+**Examples**
+
+```gml
+var _print_stack = function(_stack) {
+    show_debug_message(_stack);
+}
+
+stack = new StashStack();
+stack.on("update", _print_stack); // Prints the stack contents to the console when its item or quantity gets updated
+```
+
+### .remove_rule
+**(name)**
+
+Removes the rule with the specified name from the stack.
+
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| name | String |  | Name of the rule to remove |
+
+**Returns:** N/A
+
+### .serialize
+**( )**
+
+Returns a serialized version of the stack as a struct, that can be used to store it to file or sent over the network.
+
+**Returns:** Struct
+
+### .trigger
+**(event)**
+
+Manually triggers an event on the stack. Can be one of the built-in ones (**create**, **update**, **clear**) or a custom event.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| event | String |  | Name of the event |
+
+**Returns:** N/A
+
