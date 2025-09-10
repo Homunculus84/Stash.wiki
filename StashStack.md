@@ -14,7 +14,7 @@ Creates a new StashStack. Can be initialized with an item (both quantity and ite
 
 | Argument | Type | Default | Description |
 |----------|------|---------|-------------|
-| [quantity] | Integer | 0 | Initial quantity |
+| [quantity] | Real | 0 | Initial quantity |
 | [item] | Any | undefined | Initial item |
 | [rules] | Struct | { } | Rules for the items being inserted in the stack |
 | [events] | Struct | { } | Event callbacks |
@@ -65,7 +65,7 @@ stack = new StashStack();
 ```
 ```gml
 // Creates a stack with a single pickaxe
-stack = new StashStack("pickaxe", 1);
+stack = new StashStack(1, "pickaxe");
 ```
 ```gml
 // Creates an stack with a sword that restricts the item types to weapons.
@@ -85,3 +85,87 @@ stack = new StashStack(1, "sword",
 ```
 ---
 
+## Core methods
+
+Core methods are responsible for directly modifying the stack’s state. They handle actions such as adding or removing items, clearing the stack, or setting its contents. Use these when you need to change what the stack holds.
+
+### .add
+**(quantity, [item])**
+
+Adds the specified `quantity` to the stack, up to the maximum stack size allowed for the item. If `item` is specified, the stack will only accept it if it is either empty or can stack with the given item. Triggers an update event if at least 1 unit gets added.
+
+Returns the actual amount that was successfully added.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| quantity | Real |  | Quantity to add |
+| [item] | Any | undefined | Item to add or validate against |
+
+**Returns:** Real
+
+**Examples**
+
+```gml
+stack = new StashStack(10, "healing_potion");
+stack.add(3); // Tries to add 3 units to the item in the stack
+```
+
+### .clear
+**( )**
+
+Removes the current item and resets the quantity to zero. Triggers the clear event if the stack was not already empty.
+
+**Returns:** N/A
+
+**Examples**
+
+```gml
+stack = new StashStack(10, "healing_potion");
+stack.clear();
+```
+
+### .remove
+**(quantity, [item])**
+
+Removes up to the specified quantity from the stack. If item is provided, it must match the current stack’s item for the operation to succeed. Returns the actual amount removed. If the stack becomes empty, it triggers the clear event; otherwise, it triggers the update event.
+
+Returns the amount of items actually removed.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| quantity | Real |  | Quantity to remove |
+| [item] | Any | undefined | Item to validate the remove operation against |
+
+**Returns:** Real
+
+**Examples**
+
+```gml
+stack = new StashStack(10, "healing_potion");
+stack.remove(12); // Tries to remove 12 units from the stack, returns 10 in this case, effectively clearing the stack
+```
+
+### .set
+**(quantity, [item])**
+
+Replaces the stack contents with the specified item and quantity. If item is omitted, the current item is kept, and just the quantity gets updated. Quantity is capped at the maximum stack size allowed for that item, and if zero or less, the stack is cleared. Triggers the update or clear event when successfully modified.
+
+Returns the quantity effectively set into the stack.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| quantity | Real |  | Quantity to set |
+| [item] | Any | undefined | Item to set |
+
+**Returns:** Real
+
+**Examples**
+
+```gml
+stack = new StashStack(10, "healing_potion");
+stack.set(stack.quantity, "mana_potion"); // Tries changing the item from healing_potion to mana_potion
+```
+
+## Utility methods
+
+Utility methods provide supporting functionality that doesn’t alter the stack itself. They let you inspect its state, compare items, check conditions (like empty or full), or manage rules and events.
