@@ -169,3 +169,119 @@ stack.set(stack.quantity, "mana_potion"); // Tries changing the item from healin
 ## Utility methods
 
 Utility methods provide supporting functionality that doesn’t alter the stack itself. They let you inspect its state, compare items, check conditions (like empty or full), or manage rules and events.
+
+### .add_rule
+**(name, fn, [context])**
+
+Adds a rule to the stack tied to the specified function. This allows adding rules after the creation of the stack.
+The provided function will receive an item as argument, and has to return true if the item is allowed in the slot, or false otherwise.
+Optionally, a context can be provided to be bound to the function (it's equivalent to calling method(context, fn)).
+
+Passing a rule with an already defined name will overwrite it.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| name | String |  | Name of the rule |
+| fn | Function |  | Function that gets called when rules are validated |
+| [context] | Any | undefined | Context the function should be bound to |
+
+**Returns:** N/A
+
+**Examples**
+
+```gml
+var _is_weapon = function(_item) {
+    return _item.type == "weapon";
+}
+
+stack = new StashStack(10, "healing_potion");
+stack.add_rule("only_weapons", _is_weapon);
+```
+
+### .accepts
+**(item)**
+
+Returns true if the stack can accept an item. Can be either because it is empty, or because the existing item can stack with the provided one.
+Note: this does not check custom rules (see allows() for that).
+
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| item | String |  | Item to check |
+
+**Returns:** Boolean
+
+**Examples**
+
+```gml
+stack = new StashStack(10, "healing_potion");
+var _accepted = stack.accepts("mana_potion"); // Returns false, different items
+```
+
+### .allows
+**(item)**
+
+Returns true if the stack rules allow this item to be inserted.
+Note: this does not check if the item stacks with the current one, it just runs the custom defined rules (if any). See accepts() for that.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| item | String |  | Item to check |
+
+**Returns:** Boolean
+
+**Examples**
+
+```gml
+var _is_weapon = function(_item) {
+    return _item.type == "weapon";
+}
+
+stack = new StashStack();
+stack.add_rule("only_weapons", _is_weapon);
+var _allowed = stack.allows("mana_potion"); // Returns false, mana_potion does not pass the "only_weapons" rule
+```
+
+### .clear_rules
+**()**
+
+Removes all the custom rules from the stack.
+
+**Returns:** N/A
+
+**Examples**
+
+```gml
+var _is_weapon = function(_item) {
+    return _item.type == "weapon";
+}
+
+stack = new StashStack();
+stack.add_rule("only_weapons", _is_weapon);
+stack.clear_rules(); // "only_weapons" rule no longer enforced on the stack
+```
+
+### .clone
+**([quantity], [item])**
+
+Creates an independent clone of the stack, duplicating the item, quantity, rules and events.
+Optionally, the item and / or quantity may be overwritten in the clone (if allowed by the rules).
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| quantity] | String | quantity | Overwrites current quantity |
+| item | String | item | Overwrites current item |
+
+**Returns:** Boolean
+
+**Examples**
+
+```gml
+var _is_weapon = function(_item) {
+    return _item.type == "weapon";
+}
+
+stack = new StashStack();
+stack.add_rule("only_weapons", _is_weapon);
+var _allowed = stack.allows("mana_potion"); // Returns false, mana_potion does not pass the "only_weapons" rule
+```
