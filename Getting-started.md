@@ -115,6 +115,14 @@ stack[3] = _stack.clone();
 var _can_stack = stack.item_stacks_with("potion");
 ```
 
+```gml
+// Checks if potions are allowed in a stack
+var _allowed = stack.allows("potion");
+```
 
+**accepts** vs **allows**: while these functions look similar, they fulfill two very different purposes. 
 
-## Rules & Events
+The former checks if the stack is compatible with the provided item (which means it's either empty or the items are able to stack).
+The latter only validates the item against the user defined rules.
+
+## Custom rules & Events
