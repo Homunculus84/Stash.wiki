@@ -39,7 +39,8 @@ var _added = stash_add(stash, 10, "sword");
 show_debug_message($"Added {_added} swords!");
 ```
 
-The code above tries to add 10 swords to the stash, possibly splitting them into multiple slots depending on the stacking rules and space available, and prints the result to the console. Not that the result may be less than 10 in case the Stash is full, or if the rules set for the stacks do no allow this item (more on that later).
+The code above tries to add 10 swords to the stash, possibly splitting them into multiple slots depending on the stacking rules and space available. 
+Note that the result may be less than 10 in case the Stash is full, or the rules set for the stacks do no allow this item to be inserted (more on that later).
 
 ```gml
 var _removed = stash_remove(stash, 1, "potion");
