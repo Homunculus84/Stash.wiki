@@ -93,7 +93,7 @@ if(stack.item != "gold") {
 
 The above tried to replace the contents of a stack with 8 units of gold. If this operations fails (usually due to custom rules on what the stack can hold), the stack gets cleared.
 
-### Advanced operations
+### Utility methods
 
 StashStacks provide a number of utility methods that do not change the item / quantity values, but can help you tell, for example, if the stack is empty, has reached the maximum capacity for its item, or if it allows a certain item to be inserted. A few examples:
 
