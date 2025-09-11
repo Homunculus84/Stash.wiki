@@ -7,5 +7,3 @@
 ## Stash operations
 
 ## Rules & Events
-
-## Serialization
