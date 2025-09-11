@@ -125,7 +125,7 @@ var _allowed = stack.allows("potion");
 The former checks if the stack is compatible with the provided item (which means it's either empty or the items are able to stack).
 The latter only validates the item against the user defined rules.
 
-## Custom rules & Events
+## Custom Rules & Events
 
 StashStack instances can be optionally be bound to custom rules and event callbacks. Both are defined in a similar way and rely on user provided functions.
 
@@ -171,7 +171,7 @@ var _stack_changed = function(_stack) {
 } 
 
 // Define an event in the StashStack constructor...
-stack = new StashStack(, , { update: _stack_changed });
+stack = new StashStack(, , , { update: _stack_changed });
 
 // ... or after creation
 stack.on("clear", _stack_changed);
@@ -180,3 +180,28 @@ stack.on("clear", _stack_changed);
 > **Important**: When an event gets triggered, the system passes the stack it refers to the callback function.
 
 It is also worth noting that you are not limited to the 3 built-in events, but those are the only ones that are run automatically by the system. Custom events (as well as built-in ones) can be manually triggered using the .trigger(event) method.
+
+### Function context
+
+Both rules & events allow optionally passing a context to the callback function. Example:
+
+```gml
+var _weight_limit_rule = function(_item) {
+    return _item.weight < limit;
+}
+
+var _limit = 10;
+stack.add_rule("weight_limit", _weight_limit_rule, {limit: _limit});
+```
+
+The above binds the function to the {limit: 10} struct, allowing the limit variable to be passed in.
+This is just a helper for the method() function. The above is equivalent to:
+
+```gml
+var _weight_limit_rule = function(_item) {
+    return _item.weight < limit;
+}
+
+var _limit = 10;
+stack.add_rule("weight_limit", method({limit: _limit}, _weight_limit_rule));
+```
