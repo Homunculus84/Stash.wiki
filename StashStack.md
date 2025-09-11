@@ -281,27 +281,6 @@ stack_a = new StashStack(10, "healing_potion");
 stack_b = stack_a.clone(, "mana_potion"); // Clones stack_a, but changes the item to mana_potion, leaving quantity to 10
 ```
 
-### .deserialize
-**(serialized_stack)**
-
-Sets the current stack contents from a serialized stack struct (as returned by serialize()).
-
-| Argument | Type | Default | Description |
-|----------|------|---------|-------------|
-| serialized_stack | Struct |  | Serialized stack data |
-
-**Returns:** N/A
-
-**Examples**
-
-```gml
-stack_a = new StashStack(10, "healing_potion");
-var _serialized_stack_a = stack_a.serialize();
-
-stack_b = new StashStack();
-stack_b.deserialize(_serialized_stack_a); // stack_b now contains 10 healing potions (if its rules allow it)
-```
-
 ### .is_empty
 **( )**
 
@@ -392,21 +371,4 @@ Removes the rule with the specified name from the stack.
 
 **Returns:** N/A
 
-### .serialize
-**( )**
-
-Returns a serialized version of the stack as a struct, that can be used to store it to file or sent over the network.
-
-**Returns:** Struct
-
-### .trigger
-**(event)**
-
-Manually triggers an event on the stack. Can be one of the built-in ones (**create**, **update**, **clear**) or a custom event.
-
-| Argument | Type | Default | Description |
-|----------|------|---------|-------------|
-| event | String |  | Name of the event |
-
-**Returns:** N/A
 
