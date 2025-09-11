@@ -70,7 +70,7 @@ It exposes two attributes:
 
 > **Important**: Those are considered read only attributes, never, ever, assign them directly. Instead, use the provided functions
 
-Note that a StashStack does not have to live inside a Stash, but always enforces the stacking and custom rules you define.
+Note that a StashStack does not have to live inside a Stash, but stacking rules and custom rules are always enforced regardless.
 
 ### Basic operations
 
