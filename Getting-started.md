@@ -100,7 +100,7 @@ if(stack.item != "gold") {
 }
 ```
 
-The above tries to replace the contents of a stack with 8 units of gold. If this operations fails (usually due to custom rules on what the stack can hold), the stack gets cleared.
+The above tries to replace the contents of a stack with 8 units of gold. If this operation fails (usually due to custom rules on what the stack can hold), the stack gets cleared.
 
 ### Utility methods
 
