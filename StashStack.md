@@ -242,6 +242,13 @@ stack.add_rule("only_weapons", _is_weapon);
 var _allowed = stack.allows("mana_potion"); // Returns false, mana_potion does not pass the "only_weapons" rule
 ```
 
+### .capacity
+**( )**
+
+Returns the remaining capacity for the stack based on the item it holds (or undefined if empty).
+
+**Returns:** Real | Undefined
+
 ### .clear_rules
 **( )**
 
