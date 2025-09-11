@@ -148,15 +148,35 @@ var _weight_limit_rule = function(_item) {
 stack = new StashStack(, , { only_weapons: _only_weapons_rule });
 
 // ... or after creation
-stack.add_rule("weight_limit", _weight_limit_rule)
+stack.add_rule("weight_limit", _weight_limit_rule);
 ```
 
 Regardless, the result is the same, with a small but relevant caveat: rules assigned in the constructor are enforced already at creation to the initial item.
+
+> **Important**: When a rule gets called, the system passes the item that is being tested as argument to the function, which in turn is expected to return either true or false.
 
 ### Events
 
 Events are essentially callback that will be triggered when the state of the stack changes. Stash provides 3 built-in events:
 
+* **create**: called when any stash_* function clones an existing stack (targeting the clone)
 * **update**: called when the item or quantity of the stack changes (without clearing it)
 * **clear**: called when the stack changes from non-empty to empty
-* **create**: called when any stash_* function clones an existing stack (targeting the clone)
+
+Similarly to rules, events can be bound at creation or afterwards:
+
+```gml
+var _stack_changed = function(_stack) {
+    show_debug_message(_stack);
+} 
+
+// Define an event in the StashStack constructor...
+stack = new StashStack(, , { update: _stack_changed });
+
+// ... or after creation
+stack.on("clear", _stack_changed);
+```
+
+> **Important**: When an event gets triggered, the system passes the stack it refers to the callback function.
+
+It is also worth noting that you are not limited to the 3 built-in events, but those are the only ones that are run automatically by the system. Custom events (as well as built-in ones) can be manually triggered using the .trigger(event) method.
