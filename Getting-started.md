@@ -49,6 +49,14 @@ show_debug_message($"Removed {_removed} potions!");
 
 Conversely, the above removes a single unit of a potion from the Stash (if any), showing how many have actually been removed.
 
+```gml
+for(var_i = 0; _i < array_length(stash); _i++) {
+    show_debug_message($"{_i}: {stash[_i]}");
+}
+```
+
+The above loops through the stash and prints the contents of every slot to the console.
+
 Stash provides a number of other operations to **count**, **resize**, **search** or **order** your Stash as a whole (see [Utility functions](https://github.com/Homunculus84/Stash/wiki/Utility-functions)), but most of the time you will be working directly on single StashStack instances.
 
 ## StashStack operations
