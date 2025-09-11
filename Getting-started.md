@@ -49,7 +49,7 @@ show_debug_message($"Removed {_removed} potions!");
 
 Conversely, the above removes a single unit of a potion from the Stash (if any), showing how many have actually been removed.
 
-Stash provides a number of other operations to **count**, **resize**, **search** or **order** your Stash as a whole (see [Utility functions](https://github.com/Homunculus84/Stash/wiki/Utility-functions) but most of the time you will be working directly on single StashStack instances.
+Stash provides a number of other operations to **count**, **resize**, **search** or **order** your Stash as a whole (see [Utility functions](https://github.com/Homunculus84/Stash/wiki/Utility-functions)), but most of the time you will be working directly on single StashStack instances.
 
 ## StashStack operations
 
