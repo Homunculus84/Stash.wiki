@@ -161,9 +161,9 @@ Regardless, the result is the same, with a small but relevant caveat: rules assi
 
 ### Events
 
-Events are essentially callback that will be triggered when the state of the stack changes. Stash provides 3 built-in events:
+Events are essentially callbacks that get triggered when the state of the stack changes. Stash provides 3 built-in events:
 
-* **create**: called when any stash_* function clones an existing stack (targeting the clone)
+* **create**: called when a stack is cloned (targeting the clone)
 * **update**: called when the item or quantity of the stack changes (without clearing it)
 * **clear**: called when the stack changes from non-empty to empty
 
@@ -181,13 +181,13 @@ stack = new StashStack(, , , { update: _stack_changed });
 stack.on("clear", _stack_changed);
 ```
 
-> **Important**: When an event gets triggered, the system passes the stack it refers to the callback function.
+> **Important**: When an event gets triggered, the system passes the stack itself as argument to the callback function.
 
-It is also worth noting that you are not limited to the 3 built-in events, but those are the only ones that are run automatically by the system. Custom events (as well as built-in ones) can be manually triggered using the .trigger(event) method.
+It's also worth noting that you are not limited to the 3 built-in events, but those are the only ones that are run automatically by the system. Custom events (as well as built-in ones) can be manually triggered using the .trigger(event) method.
 
 ### Function context
 
-Both rules & events allow optionally passing a context to the callback function. Example:
+Both rules & events optionally allow passing a context to the callback function. Example:
 
 ```gml
 var _weight_limit_rule = function(_item) {
@@ -198,8 +198,8 @@ var _limit = 10;
 stack.add_rule("weight_limit", _weight_limit_rule, {limit: _limit});
 ```
 
-The above binds the function to the {limit: 10} struct, allowing the limit variable to be passed in.
-This is just a helper for the method() function. The above is equivalent to:
+The above binds the function to the {limit: 10} struct, allowing the _limit variable to be used into the function.
+This is just a shorthand for the method() function. The above is equivalent to:
 
 ```gml
 var _limit = 10;
