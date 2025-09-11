@@ -131,7 +131,7 @@ var _allowed = stack.allows("potion");
 
 ## Custom Rules & Events
 
-StashStack instances can be optionally be bound to custom rules and event callbacks. Both are defined in a similar way and rely on user provided functions.
+StashStack instances can optionally be bound to custom rules and event callbacks. Both are defined in a similar way and rely on user provided functions.
 
 ### Rules
 
