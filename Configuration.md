@@ -65,6 +65,7 @@ stack_size = function(_item) {
 }
 ```
 
+
 ### clone
 **(item)**
 
@@ -78,34 +79,5 @@ Otherwise, you should provide a copy using variable_clone or similar functions.
 // Assuming your items are mutable structs
 clone = function(_item) {
     return variable_clone(_item);
-}
-```
-
-### serialize
-**(item)**
-
-Should convert an item into a persistent format suitable for saving to disk or sending over
-a network. Typically returns a simple numeric / string identifier or a serializable struct.
-
-**Examples:**
-
-```gml
-// Assuming your items are structs with an id attribute
-serialize = function(_item) {
-    return _item.id
-}
-```
-
-### deserialize
-**(serialized_item)**
-
-Converts a persistent representation of an item (as result of serialize()) back into a live item object.
-
-**Examples:**
-
-```gml
-// Assuming you store items in a centralized database
-deserialize = function(_serialized_item) {
-    return global.items[$ _serialized_item];
 }
 ```
