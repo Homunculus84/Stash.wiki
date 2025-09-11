@@ -30,7 +30,7 @@ Note that the StashStack provided to stash_create will not be inserted directly,
 
 ### Manipulating a Stash
 
-There are a number of functions to work with the Stash as a whole, but it's worth noting that it being a simple array, you are free to loop over its elements, reorder them or replace them however you like (as long as you make sure every position holds a StashStack.
+There are a number of functions to work with the Stash as a whole, but it's worth noting that it being a simple array, you are free to loop over its elements, reorder them or replace them however you like (as long as you make sure every position holds a StashStack).
 
 > **Important**: Remember that Game Maker passes structs by reference. If you need to copy a stack, you have to use its .clone() method.
 
