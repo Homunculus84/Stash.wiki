@@ -70,7 +70,7 @@ stack_size = function(_item) {
 **(item)**
 
 Should return an independent copy of an item.
-In general, if your items are immutable (like strings, numbers, or reference a static strict database), you can safely return the item itself.
+In general, if your items are immutable (like strings, numbers, or reference a static struct database), you can safely return the item itself.
 Otherwise, you should provide a copy using variable_clone or similar functions.
 
 **Examples:**
