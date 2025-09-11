@@ -104,5 +104,17 @@ if(!stack.is_full()) {
 }
 ```
 
+```gml
+// Copies a stack from position 2 to position 3 of a stash array
+var _stack = stash[2];
+stack[3] = _stack.clone();
+```
+
+```gml
+// Checks if a specific item stacks with the stack contents
+var _can_stack = stack.item_stacks_with("potion");
+```
+
+
 
 ## Rules & Events
