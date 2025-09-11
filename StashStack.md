@@ -40,7 +40,7 @@ You can pass any number of rules to the struct, they will all be evaluated when 
 An optional argument that defines one or more callbacks to be run when specific events happen to the slot.
 There are 3 built-in events that can be targeted:
 
-* **create**: called when a stack is created or clones by the inventory system (and only by the system, manually cloning or creating the stack does not trigger this event)
+* **create**: called when a stack gets cloned
 * **update**: called when the quantity or item of the slot changes (but is not cleared)
 * **clear**: called when the slot gets cleared
 
