@@ -90,7 +90,7 @@ if(stack_a.is_empty()) {
 The above creates two StashStacks with different amounts of the same item. Then tries to remove 10 units from stack_a, and adds them to stack_b.
 Note that in this specific case no item is specified when adding and removing, it is therefore assumed that those operations just apply to the currently held item.
 
-> **Note**: The key insight here is that while it may seem like that at the end stack_a.quantity == 6 and stack_b.quantity == 12, this may or may not be the case. If the max stack size for the potion is 8 for example, both stacks are capped at that even on creation, limiting the amount that can be added or removed later, and possibly causing stack_a to be empty.
+> **Note**: Even if, by the end, you expect stack_a.quantity == 6 and stack_b.quantity == 12, this isn’t guaranteed. If the potion’s max stack size is 8, both stacks are capped at that limit during creation, which can reduce the actual quantities and even leave stack_a empty.
 
 ```gml
 stack.set(8, "gold");
