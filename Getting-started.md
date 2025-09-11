@@ -198,10 +198,6 @@ The above binds the function to the {limit: 10} struct, allowing the limit varia
 This is just a helper for the method() function. The above is equivalent to:
 
 ```gml
-var _weight_limit_rule = function(_item) {
-    return _item.weight < limit;
-}
-
 var _limit = 10;
 stack.add_rule("weight_limit", method({limit: _limit}, _weight_limit_rule));
 ```
