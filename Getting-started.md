@@ -50,7 +50,7 @@ Conversely, the above removes a single unit of a potion from the Stash (if any),
 
 Stash provides a number of other operations to **count**, **resize**, **search** or **order** your Stash as a whole (see [Utility functions](https://github.com/Homunculus84/Stash/wiki/Utility-functions) but most of the time you will be working directly on single StashStack instances.
 
-## StashStacks instances
+## StashStack operations
 
 A StashStack is a struct that represents an item / quantity pair, that follows stacking rules and possibly user defined rules (like allowing only a specific type of item). 
 
@@ -126,3 +126,37 @@ The former checks if the stack is compatible with the provided item (which means
 The latter only validates the item against the user defined rules.
 
 ## Custom rules & Events
+
+StashStack instances can be optionally be bound to custom rules and event callbacks. Both are defined in a similar way and rely on user provided functions.
+
+### Rules
+
+Rules are applied on top of the core restrictions (like stack size) to determine if an item can or can not be added to a stack. Each stack can have its own unique set of rules.
+
+Rules can be set in two ways:
+
+```gml
+var _only_weapons_rule = function(_item) {
+    return _item.type == "weapon";
+} 
+
+var _weight_limit_rule = function(_item) {
+    return _item.weight < 10;
+}
+
+// In the StashStack constructor...
+stack = new StashStack(, , { only_weapons: _only_weapons_rule });
+
+// ... or after creation
+stack.add_rule("weight_limit", _weight_limit_rule)
+```
+
+Regardless, the result is the same, with a small but relevant caveat: rules assigned in the constructor are enforced already at creation to the initial item.
+
+### Events
+
+Events are essentially callback that will be triggered when the state of the stack changes. Stash provides 3 built-in events:
+
+* **update**: called when the item or quantity of the stack changes (without clearing it)
+* **clear**: called when the stack changes from non-empty to empty
+* **create**: called when any stash_* function clones an existing stack (targeting the clone)
