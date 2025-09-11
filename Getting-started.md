@@ -59,9 +59,9 @@ The above loops through the stash and prints the contents of every slot to the c
 
 Stash provides a number of other operations to **count**, **resize**, **search** or **order** your Stash as a whole (see [Utility functions](https://github.com/Homunculus84/Stash/wiki/Utility-functions)), but most of the time you will be working directly on single StashStack instances.
 
-## StashStack operations
+## Using StashStack instances
 
-A StashStack is a struct that represents an item / quantity pair, that follows stacking rules and possibly user defined rules (like allowing only a specific type of item). 
+A StashStack is a struct representing an item / quantity pair that follows stacking rules and possibly user defined rules (like allowing only a specific type of item). 
 
 It exposes two attributes:
 
