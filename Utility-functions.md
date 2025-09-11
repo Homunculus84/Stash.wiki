@@ -11,7 +11,7 @@ Returns the quantity actually added in total into the stash.
 |----------|------|---------|-------------|
 | stash | Array |  | Stash to add the items into |
 | quantity | Real |  | Quantity to add |
-| item | Any | undefined | Item to add |
+| item | Any |  | Item to add |
 
 **Returns:** Real
 
@@ -28,7 +28,7 @@ Returns the quantity actually added in total into the stash.
 |----------|------|---------|-------------|
 | stash | Array |  | Stash to add the items into |
 | quantity | Real |  | Quantity to add |
-| item | Any | undefined | Item to add |
+| item | Any |  | Item to add |
 | max_size | Any | Real | Maximum size of the stash |
 | [template] | StashStack | new StashStack() | StashStack template |
 
@@ -71,4 +71,104 @@ It's worth noting that this is equivalent to creating a standard array and inser
 ```gml
 stash = stash_create(10, new StashStack(1, "healing_potion")); // Creates a Stash where every slot holds 1 unit of healing_potion
 ```
+
+### stash_exists
+**(stash, item)**
+
+Returns whether at least 1 unit of the an item exists inside the stash, or false otherwise.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| stash | Array |  | Target stash |
+| item | Any |  | Item to search |
+
+**Returns:** Boolean
+
+### stash_find
+**(stash, item)**
+
+Returns the position (index) of the first item matching the provided one inside the Stash array.
+If the item is not in the Stash, returns -1.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| stash | Array |  | Target stash |
+| item | Any |  | Item to search |
+
+**Returns:** Real
+
+### stash_pack
+**(stash)**
+
+This function will remove all empty StashStacks from the Stash array, resizing it to fit. 
+Useful for dynamic size inventories.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| stash | Array |  | Target stash |
+
+**Returns:** N/A
+
+### stash_print
+**(stash)**
+
+Outputs the Stash contents to the console (useful for debugging).
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| stash | Array |  | Target stash |
+
+**Returns:** N/A
+
+### stash_remove
+**(stash, quantity, item)**
+
+Tries to remove the specified quantity of the specified item form the Stash as a whole.
+Returns the amount of items actually removed.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| stash | Array |  | Target stash |
+| quantity | Any |  | Quantity to remove |
+| item | Any |  | Item to remove |
+
+**Returns:** Real
+
+### stash_resize
+**(stash, new_size, [template])**
+
+Resizes the Stash to the new specified size, shrinking or expanding it as required.
+Shrinking simply removes the extra stacks from the end of the array.
+Expanding adds either new StashStack instances at the end or clones of the specified template (if provided).
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| stash | Array |  | Target stash |
+| new_size | Real |  | New size for the stash |
+| [template] | StashStack | new StashStack() | Stack to clone in case of expansion |
+
+**Returns:** N/A
+
+### stash_size
+**(stash)**
+
+Returns the amount of non-empty stacks in the array.
+For the total size, just use array_length().
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| stash | Array |  | Target stash |
+
+**Returns:** Real
+
+### stash_tidy
+**(stash)**
+
+Moves all the non empty stacks at the beginning of the Stash array, keeping their order.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| stash | Array |  | Target stash |
+
+**Returns:** N/A
 
