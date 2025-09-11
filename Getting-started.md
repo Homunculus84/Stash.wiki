@@ -111,7 +111,7 @@ stash[3] = _stack.clone();
 ```
 
 ```gml
-// Checks if a specific item stacks with the stack contents
+// Checks if a specific item is compatible with the stack contents
 var _can_stack = stack.item_stacks_with("potion");
 ```
 
