@@ -81,3 +81,34 @@ clone = function(_item) {
     return variable_clone(_item);
 }
 ```
+
+### serialize
+**(item)**
+
+Should return a serialized version of the item into a form that can be saved (string, number, struct, etc.).
+
+By default, returns the item as-is. You may override this to return a stable, save-friendly representation (for example: item.id, or a lightweight struct).
+
+**Examples:**
+
+```gml
+serialize = function(_item) {
+    return _item.id;
+}
+```
+
+### deserialize
+**(serialized_item)**
+
+Deserializes a serialized item back into its live representation.
+
+This is the inverse of serialize(). If you return IDs or lightweight data in serialize(), you should reconstruct or look up the full item here. By default, returns the value as-is.
+
+**Examples:**
+
+```gml
+// Assuming your items are mutable structs
+deserialize = function(_serialized_item) {
+    return global.item_database[$ _serialized_item];
+}
+```
