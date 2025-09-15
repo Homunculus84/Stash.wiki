@@ -221,9 +221,9 @@ stack_b = stack_a.clone(, "mana_potion"); // Clones stack_a, but changes the ite
 ### .deserialize
 **(serialized_stack)**
 
-Returns a stack from a serialized version (saved using .serialize)
+Returns a StashStack from a serialized version (saved using .serialize)
 
-**Returns:** Array
+**Returns:** StashStack
 
 ### .empty
 **( )**
@@ -281,4 +281,90 @@ var _stacks = stack.item_stacks_with("mana_potion"); // Returns false, mana_poti
 Serializes the stack into a struct that can be saved to file or sent over the network.
 
 **Returns:** Struct
+
+## Rules
+
+### .rules.allow
+**(item)**
+
+Returns true if the rules allow this item to be added / inserted into the stack.
+Note: this does not check if the item stacks with the current one, it just runs the custom defined rules (if any). See accepts() for that.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| item | Any |  | Item to check |
+
+**Returns:** Boolean
+
+**Examples**
+
+```gml
+var _is_weapon = function(_item) {
+    return _item.type == "weapon";
+}
+
+stack = new StashStack();
+stack.rules.register("only_weapons", _is_weapon);
+var _allowed = stack.rules.allow("mana_potion"); // Returns false, mana_potion does not pass the "only_weapons" rule
+```
+
+### .rules.clear
+**( )**
+
+Removes all the custom rules from the stack.
+
+**Returns:** self
+
+### .rules.clear
+**( )**
+
+Removes all the custom rules from the stack.
+
+**Returns:** self
+
+### .rules.list
+**( )**
+
+Returns an array with all the rule names (if any).
+
+**Returns:** Array
+
+### .rules.register
+**(name, fn, [context])**
+
+Adds (or overwrites) a rule for the stack tied to the specified function. This allows adding rules after the creation.
+The provided function will receive an item as argument, and has to return true if the item is allowed in the slot, or false otherwise.
+Optionally, a context can be provided to be bound to the function (it's equivalent to calling method(context, fn)).
+
+Passing a rule with an already defined name will overwrite it.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| name | String |  | Name of the rule |
+| fn | Function |  | Function that gets called when rules are validated |
+| [context] | Any | undefined | Context the function should be bound to |
+
+**Returns:** self
+
+**Examples**
+
+```gml
+var _is_weapon = function(_item) {
+    return _item.type == "weapon";
+}
+
+stack = new StashStack(10, "healing_potion");
+stack.rules.register("only_weapons", _is_weapon);
+```
+
+### .rules.remove
+**(name)**
+
+Removes the rule with the specified name from the stack.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| name | String |  | Name of the rule to remove |
+
+**Returns:** self
 
