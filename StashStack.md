@@ -171,34 +171,6 @@ stack.set(stack.quantity, "mana_potion"); // Tries changing the item from healin
 
 Utility methods provide supporting functionality that doesn’t alter the stack itself. They let you inspect its state, compare items, check conditions (like empty or full), or manage rules and events.
 
-### .add_rule
-**(name, fn, [context])**
-
-Adds a rule to the stack tied to the specified function. This allows adding rules after the creation of the stack.
-The provided function will receive an item as argument, and has to return true if the item is allowed in the slot, or false otherwise.
-Optionally, a context can be provided to be bound to the function (it's equivalent to calling method(context, fn)).
-
-Passing a rule with an already defined name will overwrite it.
-
-| Argument | Type | Default | Description |
-|----------|------|---------|-------------|
-| name | String |  | Name of the rule |
-| fn | Function |  | Function that gets called when rules are validated |
-| [context] | Any | undefined | Context the function should be bound to |
-
-**Returns:** N/A
-
-**Examples**
-
-```gml
-var _is_weapon = function(_item) {
-    return _item.type == "weapon";
-}
-
-stack = new StashStack(10, "healing_potion");
-stack.add_rule("only_weapons", _is_weapon);
-```
-
 ### .accepts
 **(item)**
 
@@ -219,55 +191,12 @@ stack = new StashStack(10, "healing_potion");
 var _accepted = stack.accepts("mana_potion"); // Returns false, different items
 ```
 
-### .allows
-**(item)**
-
-Returns true if the stack rules allow this item to be inserted.
-Note: this does not check if the item stacks with the current one, it just runs the custom defined rules (if any). See accepts() for that.
-
-| Argument | Type | Default | Description |
-|----------|------|---------|-------------|
-| item | Any |  | Item to check |
-
-**Returns:** Boolean
-
-**Examples**
-
-```gml
-var _is_weapon = function(_item) {
-    return _item.type == "weapon";
-}
-
-stack = new StashStack();
-stack.add_rule("only_weapons", _is_weapon);
-var _allowed = stack.allows("mana_potion"); // Returns false, mana_potion does not pass the "only_weapons" rule
-```
-
 ### .capacity
 **( )**
 
 Returns the remaining capacity for the stack based on the item it holds (or undefined if empty).
 
 **Returns:** Real | Undefined
-
-### .clear_rules
-**( )**
-
-Removes all the custom rules from the stack.
-
-**Returns:** N/A
-
-**Examples**
-
-```gml
-var _is_weapon = function(_item) {
-    return _item.type == "weapon";
-}
-
-stack = new StashStack();
-stack.add_rule("only_weapons", _is_weapon);
-stack.clear_rules(); // "only_weapons" rule no longer enforced on the stack
-```
 
 ### .clone
 **([quantity], [item])**
@@ -289,14 +218,21 @@ stack_a = new StashStack(10, "healing_potion");
 stack_b = stack_a.clone(, "mana_potion"); // Clones stack_a, but changes the item to mana_potion, leaving quantity to 10
 ```
 
-### .is_empty
+### .deserialize
+**(serialized_stack)**
+
+Returns a stack from a serialized version (saved using .serialize)
+
+**Returns:** Array
+
+### .empty
 **( )**
 
 Returns true if the stack is empty, or false otherwise.
 
 **Returns:** Boolean
 
-### .is_full
+### .full
 **( )**
 
 Returns true if the item in the stack has reached the maximum stack size, or false otherwise.
@@ -339,44 +275,10 @@ stack = new StashStack(10, "healing_potion");
 var _stacks = stack.item_stacks_with("mana_potion"); // Returns false, mana_potion does not stack with healing_potion
 ```
 
-### .on
-**(event, fn, [context])**
+### .serialize
+**( )**
 
-Adds a callback function to the specified event for the slot. This allows adding event callbacks after the creation of the stack.
-The provided function will receive the stacks as argument.
-Optionally, a context can be provided to be bound to the function (it's equivalent to calling method(context, fn)).
+Serializes the stack into a struct that can be saved to file or sent over the network.
 
-Note that the system provides three built-in events (**create**, **update**, **clear**, see the constructor for more info), but you can define your own to be called manually using trigger().
-
-| Argument | Type | Default | Description |
-|----------|------|---------|-------------|
-| event | String |  | Event name |
-| fn | Function |  | Function that gets called when the event is triggered |
-| [context] | Any | undefined | Context the function should be bound to |
-
-**Returns:** N/A
-
-**Examples**
-
-```gml
-var _print_stack = function(_stack) {
-    show_debug_message(_stack);
-}
-
-stack = new StashStack();
-stack.on("update", _print_stack); // Prints the stack contents to the console when its item or quantity gets updated
-```
-
-### .remove_rule
-**(name)**
-
-Removes the rule with the specified name from the stack.
-
-
-| Argument | Type | Default | Description |
-|----------|------|---------|-------------|
-| name | String |  | Name of the rule to remove |
-
-**Returns:** N/A
-
+**Returns:** Struct
 
