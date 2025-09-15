@@ -137,7 +137,7 @@ StashStack instances can optionally be bound to custom rules and event callbacks
 
 Rules are applied on top of the core restrictions (like stack size) to determine if an item can or can not be added to a stack. Each stack can have its own unique set of rules.
 
-Rules can be set in two ways:
+Rules can be added (registered) in two ways:
 
 ```gml
 var _only_weapons_rule = function(_item) {
@@ -152,7 +152,7 @@ var _weight_limit_rule = function(_item) {
 stack = new StashStack(, , { only_weapons: _only_weapons_rule });
 
 // ... or after creation
-stack.add_rule("weight_limit", _weight_limit_rule);
+stack.rules.register("weight_limit", _weight_limit_rule);
 ```
 
 Regardless, the result is the same, with a small but relevant caveat: rules assigned in the constructor are enforced already at creation to the initial item.
@@ -178,12 +178,12 @@ var _stack_changed = function(_stack) {
 stack = new StashStack(, , , { update: _stack_changed });
 
 // ... or after creation
-stack.on("clear", _stack_changed);
+stack.events.register("clear", _stack_changed);
 ```
 
 > **Important**: When an event gets triggered, the system passes the stack itself as argument to the callback function.
 
-It's also worth noting that you are not limited to the 3 built-in events, but those are the only ones that are run automatically by the system. Custom events (as well as built-in ones) can be manually triggered using the .trigger(event) method.
+It's also worth noting that you are not limited to the 3 built-in events, but those are the only ones that are run automatically by the system. Custom events (as well as built-in ones) can be manually triggered using the .events.trigger(event) method.
 
 ### Function context
 
@@ -195,7 +195,7 @@ var _weight_limit_rule = function(_item) {
 }
 
 var _limit = 10;
-stack.add_rule("weight_limit", _weight_limit_rule, {limit: _limit});
+stack.rules.register("weight_limit", _weight_limit_rule, {limit: _limit});
 ```
 
 The above binds the function to the {limit: 10} struct, allowing the _limit variable to be used into the function.
@@ -203,5 +203,5 @@ This is just a shorthand for the method() function. The above is equivalent to:
 
 ```gml
 var _limit = 10;
-stack.add_rule("weight_limit", method({limit: _limit}, _weight_limit_rule));
+stack.rules.register("weight_limit", method({limit: _limit}, _weight_limit_rule));
 ```
