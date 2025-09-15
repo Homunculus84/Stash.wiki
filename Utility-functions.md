@@ -72,6 +72,20 @@ It's worth noting that this is equivalent to creating a standard array and inser
 stash = stash_create(10, new StashStack(1, "healing_potion")); // Creates a Stash where every slot holds 1 unit of healing_potion
 ```
 
+### stash_deserialize
+**(serialized_stash, [template])**
+
+Returns a new stash from serialized data (as returned by stash_serialize()). 
+
+Optionally, a StashStack template can be passed, which will be used as base to be cloned (essentially allowing specifying rules and events).
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| serialized_stash | Struct |  | Serialized stash struct |
+| [template] | StashStack | new StashStack() | Template for initializing the stash slots |
+
+**Returns:** Array
+
 ### stash_exists
 **(stash, item)**
 
@@ -148,6 +162,19 @@ Expanding adds either new StashStack instances at the end or clones of the speci
 | [template] | StashStack | new StashStack() | Stack to clone in case of expansion |
 
 **Returns:** N/A
+
+### stash_serialize
+**(stash)**
+
+Returns a serialized version of the stash as a struct that can be saved to file (using json_stringify for example) or sent over the network.
+
+Note that this does not save the stack events and rules, since those reference functions. 
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| stash | Array |  | Target stash |
+
+**Returns:** Struct
 
 ### stash_size
 **(stash)**
