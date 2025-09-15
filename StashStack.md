@@ -315,13 +315,6 @@ Removes all the custom rules from the stack.
 
 **Returns:** self
 
-### .rules.clear
-**( )**
-
-Removes all the custom rules from the stack.
-
-**Returns:** self
-
 ### .rules.list
 **( )**
 
@@ -367,4 +360,70 @@ Removes the rule with the specified name from the stack.
 | name | String |  | Name of the rule to remove |
 
 **Returns:** self
+
+## Events
+
+### .events.clear
+**( )**
+
+Removes all the events from the stack.
+
+**Returns:** self
+
+### .events.list
+**( )**
+
+Returns an array with all the defined event names (if any).
+
+**Returns:** Array
+
+### .events.register
+**(event, fn, [context])**
+
+Adds a callback function to the specified event for the slot. This allows adding event callbacks after the creation of the stack.
+The provided function will receive the stacks as argument.
+Optionally, a context can be provided to be bound to the function (it's equivalent to calling method(context, fn)).
+
+Note that the system provides three built-in events (**create**, **update**, **clear**, see the constructor for more info), but you can define your own to be called manually using trigger().
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| event | String |  | Event name |
+| fn | Function |  | Function that gets called when the event is triggered |
+| [context] | Any | undefined | Context the function should be bound to |
+
+**Returns:** self
+
+**Examples**
+
+```gml
+var _print_stack = function(_stack) {
+    show_debug_message(_stack);
+}
+
+stack = new StashStack();
+stack.events.register("update", _print_stack); // Prints the stack contents to the console when its item or quantity gets updated
+```
+
+### .events.remove
+**(name)**
+
+Removes the event with the specified name from the stack.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| name | String |  | Name of the event to remove |
+
+**Returns:** self
+
+### .events.trigger
+**(name)**
+
+Manually triggers the specified event.
+
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| name | String |  | Name of the event to trigger |
+
+**Returns:** N/A
 
