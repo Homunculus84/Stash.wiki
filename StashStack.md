@@ -20,7 +20,7 @@ Creates a new StashStack. Can be initialized with an item (both quantity and ite
 | [events] | Struct | { } | Event callbacks |
 
 ### Rules
-An optional argument that defines one or more functions that will be run (on top of the core stacking rules) before inserting an item into the stack, determining if it can be inserted or not. 
+An optional argument that defines one or more functions that will be run (on top of the core stacking rules) before inserting an item into the stack, determining if it can be inserted or not. Rules can also be added after the stack creation (see rules section).
 A rule function will receive the item to test as argument, and has to return whether the item is allowed in the slot (true) or not (false). 
 
 The rules struct has to follow one of these two formats:
@@ -37,7 +37,8 @@ The rules struct has to follow one of these two formats:
 You can pass any number of rules to the struct, they will all be evaluated when adding items into the stack. 
 
 ### Events
-An optional argument that defines one or more callbacks to be run when specific events happen to the slot.
+An optional argument that defines one or more callbacks to be run when specific events happen to the slot. Events can also be specified after the stack creation (see events section)
+
 There are 3 built-in events that can be targeted:
 
 * **create**: called when a stack gets cloned
@@ -55,7 +56,7 @@ Like rules, the events struct has to follow one of these two formats:
 ```
 **context** determines the function binding. It's essentially equivalent to running method(context, function). **event** is the event name (form the 3 above) to attach the function callback to.
 
-You can pass any number of events to the struct. Note that you can define your own events, but only the three built-in events described above will be triggered automatically (see trigger() for more information).
+You can pass any number of events to the struct. Note that you can define your own events, but only the three built-in events described above will be triggered automatically (see .events.trigger() for more information).
 
 **Examples**
 
