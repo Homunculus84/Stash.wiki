@@ -81,7 +81,7 @@ stack_b = new StashStack(2, "potion");
 var _removed = stack_a.remove(10);
 stack_b.add(_removed);
 
-if(stack_a.is_empty()) {
+if(stack_a.empty()) {
     show_debug_message("Oh no! No more items in stack_a!");
 }
 
@@ -108,7 +108,7 @@ StashStacks provide a number of utility methods that do not change the item / qu
 
 ```gml
 // If the stack is not full, prints the remaining capacity to the console
-if(!stack.is_full()) {
+if(!stack.full()) {
    show_debug_message(stack.capacity());
 }
 ```
